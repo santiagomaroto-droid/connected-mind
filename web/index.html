@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConnectedMind v3.0 · System 3 Collective OS & 3D Digital Twin</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div id="brand-pulse" class="brand-pulse"></div>
+        <div>
+          <h1>
+            ConnectedMind <span class="version-tag">v3.0</span>
+            <span id="mode-badge" class="badge-live">S3 CLOUD + MAPF</span>
+          </h1>
+          <p id="ui-subtitle" class="subtitle">System 3 Collective OS · Digital Twin 3D · CBBA Mesh & Space-Time MAPF</p>
+        </div>
+      </div>
+
+      <div class="mission-banner">
+        <div class="mission-meta">
+          <span id="mission-title">Loading HTN mission...</span>
+          <span id="mission-clock" class="mono">0.0s</span>
+        </div>
+        <div class="progress-track">
+          <div id="mission-progress-bar" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <button id="btn-autodemo" class="btn btn-demo">🎬 Auto-Demo 45s</button>
+        <div class="control-group" title="Language / Idioma">
+          <button id="btn-lang-en" class="pill">EN</button>
+          <button id="btn-lang-es" class="pill active">ES</button>
+        </div>
+        <div class="control-group" title="3D Digital Twin / 2D MAPF Radar">
+          <button id="btn-view-3d" class="pill active">🧊 3D</button>
+          <button id="btn-view-2d" class="pill">🗺️ 2D</button>
+        </div>
+        <div class="control-group">
+          <span id="ui-fleet-lbl" class="group-label">Flota</span>
+          <button class="pill fleet-btn" data-size="20">20</button>
+          <button class="pill fleet-btn active" data-size="60">60</button>
+          <button class="pill fleet-btn" data-size="200">200</button>
+          <button class="pill fleet-btn" data-size="500">500</button>
+        </div>
+        <div class="control-group">
+          <span id="ui-speed-lbl" class="group-label">Vel</span>
+          <button class="pill speed-btn active" data-speed="1">1×</button>
+          <button class="pill speed-btn" data-speed="2">2×</button>
+          <button class="pill speed-btn" data-speed="3">3×</button>
+        </div>
+        <button id="btn-pause" class="btn btn-secondary">⏸ Pausar</button>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Command Center -->
+    <main class="workspace">
+      <!-- Left Rail -->
+      <aside class="panel left-panel">
+        <section class="card">
+          <h2 id="ui-planner-title">🎯 Sintetizador HTN Multi-Industria</h2>
+          <label id="ui-preset-lbl" class="field-label" for="preset-select">Plano industrial verificado (muros + BOM)</label>
+          <select id="preset-select" class="input">
+            <option value="factory">Gigafactoría Autónoma (Vigas 120kg)</option>
+            <option value="datacenter">Centro de Datos IA (Racks GPU 140kg)</option>
+            <option value="semiconductor">Planta Semiconductores · Sala Blanca EUV</option>
+            <option value="agriculture">Granja Vertical Hidropónica Autónoma</option>
+            <option value="logistics">Centro Logístico Corporativo</option>
+            <option value="city">Campus Modular · Hospital y Microrred</option>
+          </select>
+
+          <label id="ui-custom-lbl" class="field-label" for="custom-goal">O escribe cualquier objetivo (síntesis procedural/LLM)</label>
+          <textarea
+            id="custom-goal"
+            class="input textarea"
+            rows="2"
+            placeholder="Ej: Construir centro de datos con refrigeración líquida y 200 humanoides..."
+          ></textarea>
+
+          <button id="btn-launch" class="btn btn-primary full-width">🚀 Sintetizar y Desplegar</button>
+        </section>
+
+        <section class="card">
+          <h2 id="ui-chaos-title">🛡️ Red Degradada, Particiones y Caos</h2>
+          <div class="button-stack">
+            <button id="btn-cloud-outage" class="btn btn-purple">☁️ Corte de Nube (Mesh CBBA)</button>
+            <button id="btn-partition" class="btn btn-danger-outline">✂️ Partición Split-Brain (Islas RF)</button>
+            <div class="slider-row">
+              <label for="slider-loss"><span id="ui-loss-lbl">Pérdida de paquetes RF:</span> <strong id="loss-val" class="mono">0%</strong></label>
+              <input type="range" id="slider-loss" min="0" max="50" step="5" value="0" />
+            </div>
+            <button id="btn-fault" class="btn btn-danger">⚡ Avería 10% flota (Freno Impedancia)</button>
+            <button id="btn-repair" class="btn btn-success">🔧 Reparar todos los robots</button>
+            <button id="btn-obstacle-mode" class="btn btn-warning">🚧 Bloquear pasillo (clic en mapa)</button>
+            <button id="btn-clear-obs" class="btn btn-ghost">🧹 Despejar bloqueos</button>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="toggle-paths" checked />
+            <span id="ui-show-paths">Mostrar rutas Space-Time MAPF</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="toggle-dag-lines" checked />
+            <span id="ui-show-mesh">Mostrar enlaces de escuadrones y mesh</span>
+          </label>
+        </section>
+
+        <section class="card inspector-card">
+          <h2 id="ui-inspector-title">🤖 Inspector S2/S1 de Unidad</h2>
+          <div id="robot-inspector" class="inspector-body">
+            <p id="ui-inspector-hint" class="hint">Haz clic en cualquier humanoide (3D o 2D) para inspeccionar su modelo S2, carga física, waypoints MAPF y escuadrón.</p>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Center Arena -->
+      <section class="arena-container">
+        <div class="kpi-strip">
+          <div class="kpi">
+            <span id="ui-kpi-fleet" class="kpi-label">Humanoides S2</span>
+            <strong id="kpi-fleet" class="kpi-val">60</strong>
+          </div>
+          <div class="kpi">
+            <span id="ui-kpi-payloads" class="kpi-label">Cargas / Rígidas</span>
+            <strong id="kpi-payloads" class="kpi-val amber">0 (0)</strong>
+          </div>
+          <div class="kpi">
+            <span id="ui-kpi-mapf" class="kpi-label">Conflictos MAPF</span>
+            <strong id="kpi-mapf" class="kpi-val cyan">0</strong>
+          </div>
+          <div class="kpi">
+            <span id="ui-kpi-tasks" class="kpi-label">Tareas HTN</span>
+            <strong id="kpi-tasks" class="kpi-val green">0/0</strong>
+          </div>
+          <div class="kpi">
+            <span id="ui-kpi-cbba" class="kpi-label">Red RF / CBBA</span>
+            <strong id="kpi-cbba" class="kpi-val purple">100% · 0</strong>
+          </div>
+          <div class="kpi">
+            <span id="ui-kpi-wrench" class="kpi-label">Frenos / Pico N</span>
+            <strong id="kpi-wrench" class="kpi-val">0 · 0N</strong>
+          </div>
+        </div>
+
+        <div class="canvas-wrapper" id="canvas-wrapper">
+          <canvas id="arena-canvas"></canvas>
+          <div id="autodemo-banner" class="overlay-banner demo-banner hidden">
+            🎬 AUTO-DEMO ACTIVO
+          </div>
+          <div id="partition-banner" class="overlay-banner danger-banner hidden">
+            ✂️ PARTICIÓN RF SPLIT-BRAIN ACTIVA · ISLA OESTE E ISLA ESTE CONVERGIENDO INDEPENDIENTEMENTE
+          </div>
+          <div id="mesh-mode-banner" class="overlay-banner purple-banner hidden">
+            🟣 NUBE S3 DESCONECTADA · CONSENSO DESCENTRALIZADO CBBA ACTIVO POR RED MESH P2P
+          </div>
+          <div id="obstacle-hint-banner" class="overlay-banner hidden">
+            🚧 MODO BLOQUEO: Haz clic en el suelo de la planta para inyectar un obstáculo no cartografiado
+          </div>
+          <div id="mission-done-banner" class="overlay-banner success hidden">
+            ✅ MISIÓN HTN COMPLETADA · Todas las cargas rígidas instaladas y verificadas
+          </div>
+        </div>
+
+        <div class="legend-bar">
+          <span><i class="dot dot-carry"></i> <em id="ui-leg-carry">Cargando viga/BOM</em></span>
+          <span><i class="dot dot-coop"></i> <em id="ui-leg-coop">Ensamblaje coop</em></span>
+          <span><i class="dot dot-work"></i> <em id="ui-leg-work">Trabajando</em></span>
+          <span><i class="dot dot-move"></i> <em id="ui-leg-move">Ruta MAPF</em></span>
+          <span><i class="dot dot-stage"></i> <em id="ui-leg-stage">Esperando agarre</em></span>
+          <span><i class="dot dot-charge"></i> <em id="ui-leg-charge">Recarga</em></span>
+          <span><i class="dot dot-fault"></i> <em id="ui-leg-fault">Avería</em></span>
+        </div>
+      </section>
+
+      <!-- Right Panel -->
+      <aside class="panel right-panel">
+        <section class="card spark-card">
+          <div class="card-header">
+            <h2 id="ui-telemetry-title">📈 Telemetría en Vivo</h2>
+            <span class="mono muted" style="font-size:10px">HTN% · RF% · N</span>
+          </div>
+          <canvas id="sparkline-canvas" height="58"></canvas>
+        </section>
+
+        <section class="card dag-card">
+          <div class="card-header">
+            <h2 id="ui-dag-title">🧠 Grafo HTN Verificado</h2>
+            <span id="dag-percent" class="mono accent">0%</span>
+          </div>
+          <div id="dag-list" class="scroll-list"></div>
+        </section>
+
+        <section class="card bus-card">
+          <div class="card-header">
+            <h2 id="ui-bus-title">📡 Bus Colectivo S3 / Mesh</h2>
+            <span id="bus-count" class="mono muted">0 msgs</span>
+          </div>
+          <div id="event-feed" class="scroll-list event-feed"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>
